@@ -1,0 +1,216 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000012900000000000001 /* NoAdBrowserApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000012900000000000001 /* NoAdBrowserApp.swift */; };
+		A10000022900000000000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000022900000000000002 /* Models.swift */; };
+		A10000032900000000000003 /* HLSParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000032900000000000003 /* HLSParser.swift */; };
+		A10000042900000000000004 /* VideoDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000042900000000000004 /* VideoDownloader.swift */; };
+		A10000052900000000000005 /* ScriptInjector.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000052900000000000005 /* ScriptInjector.swift */; };
+		A10000062900000000000006 /* BrowserWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000062900000000000006 /* BrowserWebView.swift */; };
+		A10000072900000000000007 /* MainBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000072900000000000007 /* MainBrowserView.swift */; };
+		A10000082900000000000008 /* VideoDownloadModalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000082900000000000008 /* VideoDownloadModalView.swift */; };
+		A10000092900000000000009 /* DownloadManagerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000092900000000000009 /* DownloadManagerView.swift */; };
+		A100000A290000000000000A /* AdBlocker.js in Resources */ = {isa = PBXBuildFile; fileRef = B100000A290000000000000A /* AdBlocker.js */; };
+		A100000B290000000000000B /* TimerSkip.js in Resources */ = {isa = PBXBuildFile; fileRef = B100000B290000000000000B /* TimerSkip.js */; };
+		A100000C290000000000000C /* VideoDetector.js in Resources */ = {isa = PBXBuildFile; fileRef = B100000C290000000000000C /* VideoDetector.js */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		C10000002900000000000000 /* NoAdBrowser.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NoAdBrowser.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000012900000000000001 /* NoAdBrowserApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/NoAdBrowserApp.swift; sourceTree = "<group>"; };
+		B10000022900000000000002 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine/Models.swift; sourceTree = "<group>"; };
+		B10000032900000000000003 /* HLSParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine/HLSParser.swift; sourceTree = "<group>"; };
+		B10000042900000000000004 /* VideoDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine/VideoDownloader.swift; sourceTree = "<group>"; };
+		B10000052900000000000005 /* ScriptInjector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine/ScriptInjector.swift; sourceTree = "<group>"; };
+		B10000062900000000000006 /* BrowserWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine/BrowserWebView.swift; sourceTree = "<group>"; };
+		B10000072900000000000007 /* MainBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/MainBrowserView.swift; sourceTree = "<group>"; };
+		B10000082900000000000008 /* VideoDownloadModalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/VideoDownloadModalView.swift; sourceTree = "<group>"; };
+		B10000092900000000000009 /* DownloadManagerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/DownloadManagerView.swift; sourceTree = "<group>"; };
+		B100000A290000000000000A /* AdBlocker.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = UserScripts/AdBlocker.js; sourceTree = "<group>"; };
+		B100000B290000000000000B /* TimerSkip.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = UserScripts/TimerSkip.js; sourceTree = "<group>"; };
+		B100000C290000000000000C /* VideoDetector.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = UserScripts/VideoDetector.js; sourceTree = "<group>"; };
+		B100000D290000000000000D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = App/Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		D10000002900000000000000 = {
+			isa = PBXGroup;
+			children = (
+				D10000012900000000000001 /* NoAdBrowser */,
+				C10000002900000000000000 /* NoAdBrowser.app */,
+			);
+			sourceTree = "<group>";
+		};
+		D10000012900000000000001 /* NoAdBrowser */ = {
+			isa = PBXGroup;
+			children = (
+				B10000012900000000000001 /* NoAdBrowserApp.swift */,
+				B10000022900000000000002 /* Models.swift */,
+				B10000032900000000000003 /* HLSParser.swift */,
+				B10000042900000000000004 /* VideoDownloader.swift */,
+				B10000052900000000000005 /* ScriptInjector.swift */,
+				B10000062900000000000006 /* BrowserWebView.swift */,
+				B10000072900000000000007 /* MainBrowserView.swift */,
+				B10000082900000000000008 /* VideoDownloadModalView.swift */,
+				B10000092900000000000009 /* DownloadManagerView.swift */,
+				B100000A290000000000000A /* AdBlocker.js */,
+				B100000B290000000000000B /* TimerSkip.js */,
+				B100000C290000000000000C /* VideoDetector.js */,
+				B100000D290000000000000D /* Info.plist */,
+			);
+			path = NoAdBrowser;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000002900000000000000 /* NoAdBrowser */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F10000002900000000000003 /* Build configuration list for PBXNativeTarget "NoAdBrowser" */;
+			buildPhases = (
+				E10000012900000000000001 /* Sources */,
+				E10000022900000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NoAdBrowser;
+			productName = NoAdBrowser;
+			productReference = C10000002900000000000000 /* NoAdBrowser.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F10000002900000000000000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1420;
+				TargetAttributes = {
+					E10000002900000000000000 = {
+						CreatedOnToolsVersion = 14.2;
+					};
+				};
+			};
+			buildConfigurationList = F10000002900000000000004 /* Build configuration list for PBXProject "NoAdBrowser" */;
+			compatibilityVersion = "Xcode 13.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = D10000002900000000000000;
+			productRefGroup = D10000002900000000000000;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E10000002900000000000000 /* NoAdBrowser */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E10000022900000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A100000A290000000000000A /* AdBlocker.js in Resources */,
+				A100000B290000000000000B /* TimerSkip.js in Resources */,
+				A100000C290000000000000C /* VideoDetector.js in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E10000012900000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000012900000000000001 /* NoAdBrowserApp.swift in Sources */,
+				A10000022900000000000002 /* Models.swift in Sources */,
+				A10000032900000000000003 /* HLSParser.swift in Sources */,
+				A10000042900000000000004 /* VideoDownloader.swift in Sources */,
+				A10000052900000000000005 /* ScriptInjector.swift in Sources */,
+				A10000062900000000000006 /* BrowserWebView.swift in Sources */,
+				A10000072900000000000007 /* MainBrowserView.swift in Sources */,
+				A10000082900000000000008 /* VideoDownloadModalView.swift in Sources */,
+				A10000092900000000000009 /* DownloadManagerView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		XC1000000290000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.3;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.noadbrowser.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		XC1000000290000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				INFOPLIST_FILE = App/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.3;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.noadbrowser.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F10000002900000000000003 /* Build configuration list for PBXNativeTarget "NoAdBrowser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				XC1000000290000000000001 /* Debug */,
+				XC1000000290000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F10000002900000000000004 /* Build configuration list for PBXProject "NoAdBrowser" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				XC1000000290000000000001 /* Debug */,
+				XC1000000290000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F10000002900000000000000 /* Project object */;
+}

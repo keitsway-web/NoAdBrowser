@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NoAdBrowser PWA</title>
+    <!-- iOS PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="NoAdBrowser">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Top Address Bar & Controls -->
+    <header class="app-header">
+        <button id="adblockToggleBtn" class="adblock-btn">
+            <span>🛡️ 広告ブロック ON</span>
+        </button>
+        <div class="address-bar-container">
+            <input type="url" id="urlInput" placeholder="URLまたは検索キーワードを入力" value="https://example.com">
+        </div>
+    </header>
+
+    <!-- Browser Content Frame -->
+    <main class="browser-container">
+        <iframe id="webFrame" src="/proxy?url=https://example.com"></iframe>
+    </main>
+
+    <!-- Bottom Navigation & Controls -->
+    <footer class="app-toolbar">
+        <button class="tool-btn" id="btnBack">◀</button>
+        <button class="tool-btn" id="btnForward">▶</button>
+        <button class="tool-btn" id="btnRefresh">🔄</button>
+
+        <!-- Video Detection Download Button -->
+        <button class="tool-btn" id="btnVideoDownload">
+            🎥
+            <span id="videoBadge" class="video-badge" style="display:none;">0</span>
+        </button>
+    </footer>
+
+    <!-- Video Resolution Selection Modal -->
+    <div id="videoModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modalVideoTitle">動画ダウンロード</h3>
+                <button class="close-btn" id="btnCloseVideoModal">&times;</button>
+            </div>
+            <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 12px;">ダウンロードする動画の解像度を選択してください:</p>
+            <div id="resolutionList">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js');
+        }
+    </script>
+</body>
+</html>

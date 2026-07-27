@@ -1,0 +1,15 @@
+{
+  "name": "no-ad-browser-pwa",
+  "version": "1.0.0",
+  "description": "Ad-blocking, popup prevention, timer skip, and video downloading PWA for iPhone/iPad and Windows.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.2",
+    "jsdom": "^23.0.0"
+  }
+}

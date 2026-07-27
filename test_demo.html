@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>広告・動画テストページ - NoAdBrowser Test</title>
+    <style>
+        body { font-family: -apple-system, sans-serif; margin: 20px; background-color: #f5f5f7; }
+        .card { background: white; padding: 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        button { background: #007aff; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-size: 16px; cursor: pointer; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 9999; background: transparent; }
+    </style>
+</head>
+<body>
+    <h1>🎬 NoAdBrowser 動作検証用デモページ</h1>
+
+    <div class="card">
+        <h2>1. 広告ポップアップ / 別サイトリダイレクトテスト</h2>
+        <p>以下の再生ボタンをクリックすると、普通のブラウザでは別サイトへ飛ばされたりポップアップが開きます。</p>
+        <button id="playBtn">▶ 動画を再生する (リダイレクト試行)</button>
+    </div>
+
+    <div class="card">
+        <h2>2. カウントダウンタイマー広告スキップテスト</h2>
+        <p>通常は5秒間待たないとスキップボタンが押せない広告タイマーです。</p>
+        <div id="timerContainer">
+            <span id="countdown">広告中... あと <b id="seconds">5</b> 秒</span>
+            <button id="skipBtn" style="display:none;">スキップ</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>3. 動画ストリーム (.m3u8 / MP4) 検出テスト</h2>
+        <p>以下の動画要素およびストリームが検出され、アプリ側で解像度選択＆MP4保存が可能かテストできます。</p>
+        <video id="testVideo" controls width="100%" height="240">
+            <source src="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" type="application/x-mpegURL">
+            お使いのブラウザはvideoタグに対応していません。
+        </video>
+    </div>
+
+    <script>
+        // 1. Popup & Redirect simulation
+        document.getElementById('playBtn').addEventListener('click', function() {
+            console.log('User clicked play button');
+            // Try window.open popup
+            window.open('https://example-ad-site.com', '_blank');
+            // Try location redirect
+            setTimeout(function() {
+                window.location.assign('https://example-popunder-ad.com');
+            }, 100);
+        });
+
+        // 2. Countdown timer simulation
+        let seconds = 5;
+        const countdownEl = document.getElementById('seconds');
+        const skipBtn = document.getElementById('skipBtn');
+        const timerContainer = document.getElementById('timerContainer');
+
+        const interval = setInterval(function() {
+            seconds--;
+            if (countdownEl) countdownEl.innerText = seconds;
+            if (seconds <= 0) {
+                clearInterval(interval);
+                if (countdownEl) countdownEl.innerText = '0';
+                skipBtn.style.display = 'inline-block';
+            }
+        }, 1000);
+
+        skipBtn.addEventListener('click', function() {
+            alert('広告がスキップされました！');
+        });
+    </script>
+</body>
+</html>
