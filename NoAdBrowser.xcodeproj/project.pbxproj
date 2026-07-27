@@ -23,19 +23,20 @@
 
 /* Begin PBXFileReference section */
 		C10000002900000000000000 /* NoAdBrowser.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NoAdBrowser.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B10000012900000000000001 /* NoAdBrowserApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App/NoAdBrowserApp.swift; sourceTree = "<group>"; };
-		B10000022900000000000002 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine/Models.swift; sourceTree = "<group>"; };
-		B10000032900000000000003 /* HLSParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine/HLSParser.swift; sourceTree = "<group>"; };
-		B10000042900000000000004 /* VideoDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine/VideoDownloader.swift; sourceTree = "<group>"; };
-		B10000052900000000000005 /* ScriptInjector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine/ScriptInjector.swift; sourceTree = "<group>"; };
-		B10000062900000000000006 /* BrowserWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine/BrowserWebView.swift; sourceTree = "<group>"; };
-		B10000072900000000000007 /* MainBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/MainBrowserView.swift; sourceTree = "<group>"; };
-		B10000082900000000000008 /* VideoDownloadModalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/VideoDownloadModalView.swift; sourceTree = "<group>"; };
-		B10000092900000000000009 /* DownloadManagerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/DownloadManagerView.swift; sourceTree = "<group>"; };
-		B100000A290000000000000A /* AdBlocker.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = UserScripts/AdBlocker.js; sourceTree = "<group>"; };
-		B100000B290000000000000B /* TimerSkip.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = UserScripts/TimerSkip.js; sourceTree = "<group>"; };
-		B100000C290000000000000C /* VideoDetector.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = UserScripts/VideoDetector.js; sourceTree = "<group>"; };
-		B100000D290000000000000D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = App/Info.plist; sourceTree = "<group>"; };
+		B10000012900000000000001 /* NoAdBrowserApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NoAdBrowserApp.swift; path = App/NoAdBrowserApp.swift; sourceTree = SOURCE_ROOT; };
+		B10000022900000000000002 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Models.swift; path = Engine/Models.swift; sourceTree = SOURCE_ROOT; };
+		B10000032900000000000003 /* HLSParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HLSParser.swift; path = Engine/HLSParser.swift; sourceTree = SOURCE_ROOT; };
+		B10000042900000000000004 /* VideoDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VideoDownloader.swift; path = Engine/VideoDownloader.swift; sourceTree = SOURCE_ROOT; };
+		B10000052900000000000005 /* ScriptInjector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ScriptInjector.swift; path = Engine/ScriptInjector.swift; sourceTree = SOURCE_ROOT; };
+		B10000062900000000000006 /* BrowserWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BrowserWebView.swift; path = Engine/BrowserWebView.swift; sourceTree = SOURCE_ROOT; };
+		B10000072900000000000007 /* MainBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MainBrowserView.swift; path = Views/MainBrowserView.swift; sourceTree = SOURCE_ROOT; };
+		B10000082900000000000008 /* VideoDownloadModalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VideoDownloadModalView.swift; path = Views/VideoDownloadModalView.swift; sourceTree = SOURCE_ROOT; };
+		B10000092900000000000009 /* DownloadManagerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DownloadManagerView.swift; path = Views/DownloadManagerView.swift; sourceTree = SOURCE_ROOT; };
+		B100000A290000000000000A /* AdBlocker.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = AdBlocker.js; path = UserScripts/AdBlocker.js; sourceTree = SOURCE_ROOT; };
+		B100000B290000000000000B /* TimerSkip.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = TimerSkip.js; path = UserScripts/TimerSkip.js; sourceTree = SOURCE_ROOT; };
+		B100000C290000000000000C /* VideoDetector.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = VideoDetector.js; path = UserScripts/VideoDetector.js; sourceTree = SOURCE_ROOT; };
+		B100000D290000000000000D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = App/Info.plist; sourceTree = SOURCE_ROOT; };
+
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
