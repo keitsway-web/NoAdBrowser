@@ -23,6 +23,7 @@ jobs:
                    -sdk iphoneos \
                    -configuration Release \
                    -destination 'generic/platform=iOS' \
+                   -derivedDataPath build \
                    CODE_SIGNING_ALLOWED=NO \
                    CODE_SIGN_IDENTITY="" \
                    CODE_SIGNING_REQUIRED=NO \
@@ -31,9 +32,10 @@ jobs:
     - name: Package .ipa File
       run: |
         mkdir -p Payload
-        cp -R build/Release-iphoneos/NoAdBrowser.app Payload/
+        cp -R build/Build/Products/Release-iphoneos/NoAdBrowser.app Payload/
         zip -r NoAdBrowser.ipa Payload/
         echo "Successfully packaged NoAdBrowser.ipa"
+
 
     - name: Upload IPA Artifact
       uses: actions/upload-artifact@v4
