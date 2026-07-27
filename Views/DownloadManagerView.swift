@@ -57,8 +57,7 @@ struct DownloadRow: View {
             HStack {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(item.title)
-                        .font(.body)
-                        .bold()
+                        .font(Font.body.weight(.bold))
                         .lineLimit(1)
 
                     Text("解像度: \(item.resolutionName)")
@@ -88,10 +87,11 @@ struct DownloadRow: View {
                 HStack(spacing: 12) {
                     Button(action: { onPlay(fileURL) }) {
                         Label("再生", systemImage: "play.circle.fill")
-                            .font(.subheadline)
-                            .bold()
+                            .font(Font.subheadline.weight(.bold))
                             .foregroundColor(.blue)
                     }
+
+
 
                     Spacer()
 
@@ -123,8 +123,7 @@ struct DownloadRow: View {
         switch item.status {
         case .completed:
             Text("完了")
-                .font(.caption2)
-                .bold()
+                .font(Font.caption2.weight(.bold))
                 .padding(.horizontal, 8)
                 .padding(.vertical, 4)
                 .background(Color.green.opacity(0.2))
@@ -132,8 +131,7 @@ struct DownloadRow: View {
                 .cornerRadius(6)
         case .downloading, .combining:
             Text("処理中")
-                .font(.caption2)
-                .bold()
+                .font(Font.caption2.weight(.bold))
                 .padding(.horizontal, 8)
                 .padding(.vertical, 4)
                 .background(Color.blue.opacity(0.2))
@@ -141,8 +139,7 @@ struct DownloadRow: View {
                 .cornerRadius(6)
         case .failed:
             Text("失敗")
-                .font(.caption2)
-                .bold()
+                .font(Font.caption2.weight(.bold))
                 .padding(.horizontal, 8)
                 .padding(.vertical, 4)
                 .background(Color.red.opacity(0.2))

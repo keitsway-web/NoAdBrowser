@@ -29,8 +29,7 @@ public struct VideoDownloadModalView: View {
                 .cornerRadius(12)
 
                 Text("ダウンロードの解像度を選択")
-                    .font(.title3)
-                    .bold()
+                    .font(Font.title3.weight(.bold))
                     .padding(.horizontal)
 
                 // Resolution List
@@ -50,8 +49,8 @@ public struct VideoDownloadModalView: View {
                                 HStack {
                                     VStack(alignment: .leading, spacing: 4) {
                                         Text(res.resolutionName)
-                                            .font(.body)
-                                            .bold()
+                                            .font(Font.body.weight(.bold))
+
 
                                         if res.width > 0 && res.height > 0 {
                                             Text("\(res.width) x \(res.height)")

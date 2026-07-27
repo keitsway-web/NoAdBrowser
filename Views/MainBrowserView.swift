@@ -73,8 +73,7 @@ public struct MainBrowserView: View {
                         .foregroundColor(isAdBlockEnabled ? .green : .red)
                     if isAdBlockEnabled {
                         Text("ON")
-                            .font(.caption2)
-                            .bold()
+                            .font(Font.caption2.weight(.bold))
                             .foregroundColor(.green)
                     }
                 }
@@ -144,8 +143,7 @@ public struct MainBrowserView: View {
 
                     if !detectedVideos.isEmpty {
                         Text("\(detectedVideos.count)")
-                            .font(.caption2)
-                            .bold()
+                            .font(Font.caption2.weight(.bold))
                             .foregroundColor(.white)
                             .padding(4)
                             .background(Color.red)
@@ -172,11 +170,11 @@ public struct MainBrowserView: View {
                     Image(systemName: "square.on.square")
                         .font(.title3)
                     Text("\(tabs.count)")
-                        .font(.caption2)
-                        .bold()
+                        .font(Font.caption2.weight(.bold))
                 }
             }
         }
+
         .padding(.horizontal, 24)
         .padding(.vertical, 10)
         .background(Color(UIColor.secondarySystemBackground))
