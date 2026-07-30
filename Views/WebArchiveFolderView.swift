@@ -72,9 +72,10 @@ struct ArchiveRow: View {
                     .foregroundColor(.blue)
                     .lineLimit(1)
 
-                Text("保存日: \(item.savedDate.description.prefix(16))")
+                Text("保存日: \(String(item.savedDate.description.prefix(16)))")
                     .font(.caption2)
                     .foregroundColor(.secondary)
+
             }
 
             Spacer()

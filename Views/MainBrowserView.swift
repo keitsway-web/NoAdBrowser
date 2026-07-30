@@ -49,10 +49,11 @@ public struct MainBrowserView: View {
         FavoriteSite(name: "Google", url: "https://www.google.com", iconName: "magnifyingglass.circle.fill", color: .blue),
         FavoriteSite(name: "YouTube", url: "https://www.youtube.com", iconName: "play.rectangle.fill", color: .red),
         FavoriteSite(name: "Yahoo", url: "https://www.yahoo.co.jp", iconName: "y.circle.fill", color: .purple),
-        FavoriteSite(name: "Twitter (X)", url: "https://x.com", iconName: "bubble.left.and.bubble.right.fill", color: .cyan),
+        FavoriteSite(name: "Twitter (X)", url: "https://x.com", iconName: "bubble.left.and.bubble.right.fill", color: .blue),
         FavoriteSite(name: "Wikipedia", url: "https://ja.wikipedia.org", iconName: "book.fill", color: .gray),
         FavoriteSite(name: "Amazon", url: "https://www.amazon.co.jp", iconName: "cart.fill", color: .orange)
     ]
+
 
     public var body: some View {
         VStack(spacing: 0) {
@@ -499,3 +500,105 @@ public struct MainBrowserView: View {
         }
     }
 }
+
+// MARK: - History Jump Sheet Component (iOS 14.3 Compatible)
+extension WKBackForwardListItem: Identifiable {
+    public var id: String { self.url.absoluteString }
+}
+
+extension Array: Identifiable where Element == WKBackForwardListItem {
+    public var id: String { self.first?.url.absoluteString ?? UUID().uuidString }
+}
+
+struct HistoryJumpSheet: View {
+    let title: String
+    let items: [WKBackForwardListItem]
+    let onSelect: (WKBackForwardListItem) -> Void
+    @Environment(\.presentationMode) var presentationMode
+
+    var body: some View {
+        NavigationView {
+            List(items) { item in
+                Button(action: {
+                    onSelect(item)
+                    presentationMode.wrappedValue.dismiss()
+                }) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(item.title ?? "Web Page")
+                            .font(Font.body.weight(.bold))
+                            .foregroundColor(.primary)
+                            .lineLimit(1)
+                        Text(item.url.absoluteString)
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                            .lineLimit(1)
+                    }
+                    .padding(.vertical, 4)
+                }
+            }
+            .navigationTitle(title)
+            .navigationBarItems(trailing: Button("閉じる") {
+                presentationMode.wrappedValue.dismiss()
+            })
+        }
+    }
+}
+
+// MARK: - Tab Manager Modal
+struct TabManagerModalView: View {
+    @Binding var tabs: [WebTab]
+    @Binding var activeIndex: Int
+    @Environment(\.presentationMode) var presentationMode
+
+    var body: some View {
+        NavigationView {
+            List {
+                ForEach(0..<tabs.count, id: \.self) { index in
+                    HStack {
+                        VStack(alignment: .leading) {
+                            Text(tabs[index].title)
+                                .font(Font.headline.weight(.bold))
+                            Text(tabs[index].url?.absoluteString ?? "")
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                                .lineLimit(1)
+                        }
+                        Spacer()
+                        if index == activeIndex {
+                            Image(systemName: "checkmark.circle.fill")
+                                .foregroundColor(.blue)
+                        }
+                    }
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        activeIndex = index
+                        presentationMode.wrappedValue.dismiss()
+                    }
+                }
+                .onDelete { offsets in
+                    tabs.remove(atOffsets: offsets)
+                    if tabs.isEmpty {
+                        tabs.append(WebTab())
+                        activeIndex = 0
+                    } else if activeIndex >= tabs.count {
+                        activeIndex = tabs.count - 1
+                    }
+                }
+            }
+            .navigationTitle("タブ管理")
+            .navigationBarItems(
+                leading: Button(action: {
+                    tabs.append(WebTab())
+                    activeIndex = tabs.count - 1
+                    presentationMode.wrappedValue.dismiss()
+                }) {
+                    Label("新しいタブ", systemImage: "plus")
+                },
+                trailing: Button("完了") {
+                    presentationMode.wrappedValue.dismiss()
+                }
+            )
+        }
+    }
+}
+

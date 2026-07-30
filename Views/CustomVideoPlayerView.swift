@@ -287,3 +287,37 @@ public struct CustomVideoPlayerView: View {
         return String(format: "%02d:%02d", mins, secs)
     }
 }
+
+// MARK: - AirPlay TV Cast Route Picker
+public struct AirPlayRoutePickerRepresentable: UIViewRepresentable {
+    public init() {}
+    public func makeUIView(context: Context) -> AVRoutePickerView {
+        let picker = AVRoutePickerView()
+        picker.activeTintColor = .systemBlue
+        picker.tintColor = .white
+        return picker
+    }
+    public func updateUIView(_ uiView: AVRoutePickerView, context: Context) {}
+}
+
+// MARK: - Video Player UIViewController Wrapper
+public struct VideoPlayerRepresentable: UIViewControllerRepresentable {
+    public let player: AVPlayer
+
+    public init(player: AVPlayer) {
+        self.player = player
+    }
+
+    public func makeUIViewController(context: Context) -> AVPlayerViewController {
+        let controller = AVPlayerViewController()
+        controller.player = player
+        controller.showsPlaybackControls = false
+        controller.videoGravity = .resizeAspect
+        return controller
+    }
+
+    public func updateUIViewController(_ uiViewController: AVPlayerViewController, context: Context) {
+        uiViewController.player = player
+    }
+}
+
