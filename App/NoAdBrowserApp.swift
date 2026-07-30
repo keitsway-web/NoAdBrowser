@@ -14,15 +14,13 @@ struct NoAdBrowserApp: App {
                 MainBrowserView()
                     .preferredColorScheme(.dark)
 
-                // App Switcher Privacy Shield (Hides thumbnail when in multitask switcher)
+                // App Switcher Privacy Shield
                 if showPrivacyShield {
                     ZStack {
                         Color.black.edgesIgnoringSafeArea(.all)
                         VStack(spacing: 16) {
-                            Image(uiImage: UIImage(named: "AppIcon") ?? UIImage(systemName: "shield.fill")!)
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 80, height: 80)
+                            Image(systemName: "shield.fill")
+                                .font(.system(size: 64))
                                 .foregroundColor(.blue)
 
                             Text("NoAdBrowser")
@@ -37,34 +35,44 @@ struct NoAdBrowserApp: App {
                     .transition(.opacity)
                 }
 
-                // Face ID / Touch ID Authentication Lock Screen
+                // Face ID / Touch ID Lock Screen
                 if !isAuthenticated {
                     ZStack {
-                        Color(UIColor.systemBackground).edgesIgnoringSafeArea(.all)
-                        VStack(spacing: 20) {
+                        Color.black.edgesIgnoringSafeArea(.all)
+                        VStack(spacing: 24) {
                             Image(systemName: "faceid")
                                 .font(.system(size: 72))
                                 .foregroundColor(.blue)
 
-                            Text("NoAdBrowser ロック中")
-                                .font(Font.title2.weight(.bold))
+                            Text("NoAdBrowser")
+                                .font(Font.title.weight(.bold))
+                                .foregroundColor(.white)
 
-                            Text("アプリを開くには Face ID / Touch ID 認証が必要です。")
-                                .font(.caption)
+                            Text("ロックを解除して安全に閲覧を開始します")
+                                .font(.subheadline)
                                 .foregroundColor(.secondary)
 
-                            Button(action: authenticateUser) {
-                                Label("Face ID でロック解除", systemImage: "lock.open.fill")
-                                    .font(Font.body.weight(.bold))
-                                    .foregroundColor(.white)
-                                    .padding(.horizontal, 24)
-                                    .padding(.vertical, 12)
-                                    .background(Color.blue)
-                                    .cornerRadius(12)
+                            Button(action: {
+                                authenticateUser()
+                            }) {
+                                HStack(spacing: 8) {
+                                    Image(systemName: "lock.open.fill")
+                                    Text("Face ID でロック解除")
+                                }
+                                .font(Font.body.weight(.bold))
+                                .foregroundColor(.white)
+                                .padding(.horizontal, 28)
+                                .padding(.vertical, 14)
+                                .background(Color.blue)
+                                .cornerRadius(12)
                             }
                         }
                     }
-                    .onAppear(perform: authenticateUser)
+                    .onAppear {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                            authenticateUser()
+                        }
+                    }
                 }
             }
             .onChange(of: scenePhase) { newPhase in
@@ -100,12 +108,13 @@ struct NoAdBrowserApp: App {
                             self.isAuthenticated = true
                         }
                     } else {
+                        // Keep lock screen and allow manual retry button
                         self.isAuthenticated = false
                     }
                 }
             }
         } else {
-            // Fallback for devices without Face ID / Passcode
+            // Fallback for devices/simulators without biometrics
             DispatchQueue.main.async {
                 self.isAuthenticated = true
             }

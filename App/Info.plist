@@ -29,6 +29,8 @@
 	</dict>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>ダウンロードした動画をカメラロール（写真ライブラリ）に保存するために権限が必要です。</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>アプリの閲覧データと保存された動画フォルダを保護するために Face ID 認証を使用します。</string>
 	<key>UIFileSharingEnabled</key>
 	<true/>
 	<key>LSSupportsOpeningDocumentsInPlace</key>
