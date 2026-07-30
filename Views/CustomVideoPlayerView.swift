@@ -26,40 +26,38 @@ public struct CustomVideoPlayerView: View {
         ZStack {
             Color.black.edgesIgnoringSafeArea(.all)
 
-            // AVPlayer Layer with Tap Gestures
+            // AVPlayer Layer with Tap Gestures (iOS 14.3 Compatible)
             if let player = player {
-                VideoPlayerRepresentable(player: player)
-                    .edgesIgnoringSafeArea(.all)
-                    .highPriorityGesture(
-                        // Triple Tap Gesture: Toggle Slow Motion Mode (0.5x <-> 1.0x)
-                        TapGesture(count: 3)
-                            .onEnded {
-                                toggleSlowMotionMode()
-                            }
-                    )
-                    .simultaneousGesture(
-                        // Double Tap Gesture: -10s / +10s Seek
-                        SpatialTapGesture(count: 2)
-                            .onEnded { location in
-                                let screenWidth = UIScreen.main.bounds.width
-                                if location.x < screenWidth / 2 {
-                                    seekBy(seconds: -10)
-                                } else {
+                GeometryReader { geo in
+                    VideoPlayerRepresentable(player: player)
+                        .edgesIgnoringSafeArea(.all)
+                        .highPriorityGesture(
+                            // Triple Tap Gesture: Toggle Slow Motion Mode (0.5x <-> 1.0x)
+                            TapGesture(count: 3)
+                                .onEnded {
+                                    toggleSlowMotionMode()
+                                }
+                        )
+                        .simultaneousGesture(
+                            // Double Tap Gesture: -10s / +10s Seek
+                            TapGesture(count: 2)
+                                .onEnded {
                                     seekBy(seconds: 10)
                                 }
-                            }
-                    )
-                    .simultaneousGesture(
-                        // Single Tap Gesture: Pause / Resume & Toggle Controls (Preserves Slow Motion Rate)
-                        TapGesture(count: 1)
-                            .onEnded {
-                                togglePlayPausePreservingRate()
-                                withAnimation {
-                                    isShowingControls.toggle()
+                        )
+                        .simultaneousGesture(
+                            // Single Tap Gesture: Pause / Resume & Toggle Controls
+                            TapGesture(count: 1)
+                                .onEnded {
+                                    togglePlayPausePreservingRate()
+                                    withAnimation {
+                                        isShowingControls.toggle()
+                                    }
                                 }
-                            }
-                    )
+                        )
+                }
             }
+
 
             // Toast Indicator Overlay (Slow Motion ON/OFF, Seek)
             if let toast = modeToastText {
