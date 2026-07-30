@@ -1,8 +1,6 @@
 /**
- * VideoDetector.js
- * Scans web page for HTML5 videos, HLS (.m3u8) manifests, and direct MP4 URLs.
- * Sends detected video details to Swift layer.
- * iOS 14.3+ Compatible.
+ * VideoDetector.js (Enhanced Video Sniffer)
+ * Deep scans for HTML5 videos, HLS (.m3u8), MP4 streams, Performance entries, and iFrames.
  */
 (function() {
     'use strict';
@@ -13,71 +11,85 @@
 
     function notifyVideoFound(url, type, title) {
         if (!url || detectedUrls.has(url)) return;
-        // Ignore blob: or data: URLs if not processable
         if (url.startsWith('blob:') || url.startsWith('data:')) return;
 
         detectedUrls.add(url);
-        console.log('[NoAdBrowser] Video Detected:', type, url);
+        console.log('[VideoDetector] Stream sniffed:', type, url);
 
         if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.videoDetected) {
             window.webkit.messageHandlers.videoDetected.postMessage({
                 url: url,
-                type: type, // 'm3u8' or 'mp4'
-                title: title || document.title || 'Video File'
+                type: type,
+                title: title || document.title || 'Video Stream'
             });
         }
     }
 
     function scanPageVideos() {
-        // 1. Scan <video> and <source> tags
-        const videos = document.querySelectorAll('video');
-        videos.forEach(video => {
-            const pageTitle = document.title;
+        // 1. Scan <video> and <source> elements
+        document.querySelectorAll('video').forEach(video => {
             if (video.src) {
                 const type = video.src.includes('.m3u8') ? 'm3u8' : 'mp4';
-                notifyVideoFound(video.src, type, pageTitle);
+                notifyVideoFound(video.src, type, document.title);
             }
-            video.querySelectorAll('source').forEach(source => {
-                if (source.src) {
-                    const type = source.src.includes('.m3u8') ? 'm3u8' : 'mp4';
-                    notifyVideoFound(source.src, type, pageTitle);
+            video.querySelectorAll('source').forEach(src => {
+                if (src.src) {
+                    const type = src.src.includes('.m3u8') ? 'm3u8' : 'mp4';
+                    notifyVideoFound(src.src, type, document.title);
                 }
             });
         });
 
         // 2. Scan links ending with .m3u8 or .mp4
-        const links = document.querySelectorAll('a[href*=".m3u8"], a[href*=".mp4"]');
-        links.forEach(link => {
+        document.querySelectorAll('a[href*=".m3u8"], a[href*=".mp4"]').forEach(link => {
             const type = link.href.includes('.m3u8') ? 'm3u8' : 'mp4';
             notifyVideoFound(link.href, type, link.innerText || document.title);
         });
+
+        // 3. Scan iFrames for embedded video players
+        document.querySelectorAll('iframe').forEach(iframe => {
+            try {
+                if (iframe.src && (iframe.src.includes('.m3u8') || iframe.src.includes('.mp4'))) {
+                    const type = iframe.src.includes('.m3u8') ? 'm3u8' : 'mp4';
+                    notifyVideoFound(iframe.src, type, document.title);
+                }
+            } catch (e) {}
+        });
     }
 
-    // 3. Hook XMLHttpRequest & Fetch to capture dynamically loaded .m3u8 playlists
-    const originalOpen = XMLHttpRequest.prototype.open;
+    // 4. Performance Observer to catch background HLS requests
+    if (window.PerformanceObserver) {
+        try {
+            const observer = new PerformanceObserver((list) => {
+                list.getEntries().forEach((entry) => {
+                    if (entry.name) {
+                        if (entry.name.includes('.m3u8')) notifyVideoFound(entry.name, 'm3u8', document.title);
+                        else if (entry.name.includes('.mp4')) notifyVideoFound(entry.name, 'mp4', document.title);
+                    }
+                });
+            });
+            observer.observe({ entryTypes: ['resource'] });
+        } catch (e) {}
+    }
+
+    // 5. Intercept XHR & Fetch
+    const origOpen = XMLHttpRequest.prototype.open;
     XMLHttpRequest.prototype.open = function(method, url) {
         if (typeof url === 'string') {
-            if (url.includes('.m3u8')) {
-                notifyVideoFound(url, 'm3u8', document.title);
-            } else if (url.includes('.mp4')) {
-                notifyVideoFound(url, 'mp4', document.title);
-            }
+            if (url.includes('.m3u8')) notifyVideoFound(url, 'm3u8', document.title);
+            else if (url.includes('.mp4')) notifyVideoFound(url, 'mp4', document.title);
         }
-        return originalOpen.apply(this, arguments);
+        return origOpen.apply(this, arguments);
     };
 
-    const originalFetch = window.fetch;
+    const origFetch = window.fetch;
     window.fetch = function(input, init) {
         const url = (typeof input === 'string') ? input : (input && input.url ? input.url : '');
-        if (url.includes('.m3u8')) {
-            notifyVideoFound(url, 'm3u8', document.title);
-        } else if (url.includes('.mp4')) {
-            notifyVideoFound(url, 'mp4', document.title);
-        }
-        return originalFetch.apply(this, arguments);
+        if (url.includes('.m3u8')) notifyVideoFound(url, 'm3u8', document.title);
+        else if (url.includes('.mp4')) notifyVideoFound(url, 'mp4', document.title);
+        return origFetch.apply(this, arguments);
     };
 
-    // Periodic & Mutation scan
     scanPageVideos();
-    setInterval(scanPageVideos, 2000);
+    setInterval(scanPageVideos, 1500);
 })();

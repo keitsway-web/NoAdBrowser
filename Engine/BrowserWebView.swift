@@ -7,8 +7,11 @@ public struct BrowserWebView: UIViewRepresentable {
     @Binding public var isLoading: Bool
     @Binding public var canGoBack: Bool
     @Binding public var canGoForward: Bool
+    @Binding public var blockedCount: Int
     public var isAdBlockEnabled: Bool
+
     public var onVideoDetected: (DetectedVideo) -> Void
+    public var onWebViewCreated: ((WKWebView) -> Void)?
 
     public func makeCoordinator() -> Coordinator {
         Coordinator(self)
@@ -19,10 +22,8 @@ public struct BrowserWebView: UIViewRepresentable {
         configuration.allowsInlineMediaPlayback = true
         configuration.mediaTypesRequiringUserActionForPlayback = []
 
-        // Inject JS UserScripts
         ScriptInjector.shared.injectScripts(into: configuration.userContentController, isAdBlockEnabled: isAdBlockEnabled)
 
-        // Register Script Message Handlers
         configuration.userContentController.add(context.coordinator, name: "videoDetected")
         configuration.userContentController.add(context.coordinator, name: "popupBlocked")
 
@@ -31,7 +32,13 @@ public struct BrowserWebView: UIViewRepresentable {
         webView.uiDelegate = context.coordinator
         webView.allowsBackForwardNavigationGestures = true
 
+        // Enable Pinch-to-Zoom (Pinch in / out)
+        webView.scrollView.minimumZoomScale = 1.0
+        webView.scrollView.maximumZoomScale = 5.0
+        webView.scrollView.bounces = true
+
         context.coordinator.webView = webView
+        onWebViewCreated?(webView)
 
         if let targetURL = url {
             webView.load(URLRequest(url: targetURL))
@@ -41,7 +48,6 @@ public struct BrowserWebView: UIViewRepresentable {
     }
 
     public func updateUIView(_ uiView: WKWebView, context: Context) {
-        // Re-inject scripts if adblock toggle changed
         if context.coordinator.previousAdBlockState != isAdBlockEnabled {
             context.coordinator.previousAdBlockState = isAdBlockEnabled
             ScriptInjector.shared.injectScripts(into: uiView.configuration.userContentController, isAdBlockEnabled: isAdBlockEnabled)
@@ -52,7 +58,7 @@ public struct BrowserWebView: UIViewRepresentable {
         }
     }
 
-    // MARK: - Coordinator & WKDelegates
+    // MARK: - Coordinator
     public class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
         var parent: BrowserWebView
         weak var webView: WKWebView?
@@ -63,7 +69,6 @@ public struct BrowserWebView: UIViewRepresentable {
             self.previousAdBlockState = parent.isAdBlockEnabled
         }
 
-        // MARK: - WKScriptMessageHandler
         public func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
             if message.name == "videoDetected", let dict = message.body as? [String: Any] {
                 guard let urlString = dict["url"] as? String, let videoURL = URL(string: urlString) else { return }
@@ -77,7 +82,6 @@ public struct BrowserWebView: UIViewRepresentable {
                     type: videoType
                 )
 
-                // If m3u8, parse master playlist to get resolutions
                 if videoType == .m3u8 {
                     HLSParser.shared.parseMasterPlaylist(url: videoURL) { result in
                         var videoWithResolutions = detected
@@ -85,7 +89,7 @@ public struct BrowserWebView: UIViewRepresentable {
                         case .success(let resolutions):
                             videoWithResolutions.availableResolutions = resolutions
                         case .failure:
-                            let defaultRes = VideoResolution(resolutionName: "Default Stream", width: 0, height: 0, bandwidth: 0, playlistURL: videoURL)
+                            let defaultRes = VideoResolution(resolutionName: "Standard Quality", width: 0, height: 0, bandwidth: 0, playlistURL: videoURL)
                             videoWithResolutions.availableResolutions = [defaultRes]
                         }
                         DispatchQueue.main.async {
@@ -94,24 +98,26 @@ public struct BrowserWebView: UIViewRepresentable {
                     }
                 } else {
                     var videoWithResolutions = detected
-                    let directRes = VideoResolution(resolutionName: "MP4 Direct Download", width: 0, height: 0, bandwidth: 0, playlistURL: videoURL)
+                    let directRes = VideoResolution(resolutionName: "MP4 Direct Stream", width: 0, height: 0, bandwidth: 0, playlistURL: videoURL)
                     videoWithResolutions.availableResolutions = [directRes]
                     DispatchQueue.main.async {
                         self.parent.onVideoDetected(videoWithResolutions)
                     }
                 }
             } else if message.name == "popupBlocked" {
-                print("[BrowserWebView] Popup prevented by script.")
+                DispatchQueue.main.async {
+                    self.parent.blockedCount += 1
+                }
             }
         }
 
-        // MARK: - WKNavigationDelegate (Prevent Unwanted Popups & Target _blank)
         public func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-            // Block new window targets (_blank) or popups triggered automatically
             if navigationAction.targetFrame == nil {
-                // If user clicks a normal link, load in current webview instead of opening popup
                 if parent.isAdBlockEnabled && navigationAction.navigationType == .linkActivated {
                     webView.load(navigationAction.request)
+                }
+                DispatchQueue.main.async {
+                    self.parent.blockedCount += 1
                 }
                 decisionHandler(.cancel)
                 return
@@ -142,10 +148,11 @@ public struct BrowserWebView: UIViewRepresentable {
             }
         }
 
-        // Prevent opening popup windows via JavaScript window.open
         public func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
             if parent.isAdBlockEnabled {
-                print("[BrowserWebView] Prevented createWebViewWith targetFrame = nil")
+                DispatchQueue.main.async {
+                    self.parent.blockedCount += 1
+                }
                 return nil
             }
             return nil

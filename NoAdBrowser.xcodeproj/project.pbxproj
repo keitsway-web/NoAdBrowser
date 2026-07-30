@@ -16,6 +16,9 @@
 		A10000072900000000000007 /* MainBrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000072900000000000007 /* MainBrowserView.swift */; };
 		A10000082900000000000008 /* VideoDownloadModalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000082900000000000008 /* VideoDownloadModalView.swift */; };
 		A10000092900000000000009 /* DownloadManagerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000092900000000000009 /* DownloadManagerView.swift */; };
+		A100000E290000000000000E /* CustomVideoPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000E290000000000000E /* CustomVideoPlayerView.swift */; };
+		A100000F290000000000000F /* WebArchiveFolderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000F290000000000000F /* WebArchiveFolderView.swift */; };
+		A10000102900000000000010 /* BrowsingHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000102900000000000010 /* BrowsingHistoryView.swift */; };
 		A100000A290000000000000A /* AdBlocker.js in Resources */ = {isa = PBXBuildFile; fileRef = B100000A290000000000000A /* AdBlocker.js */; };
 		A100000B290000000000000B /* TimerSkip.js in Resources */ = {isa = PBXBuildFile; fileRef = B100000B290000000000000B /* TimerSkip.js */; };
 		A100000C290000000000000C /* VideoDetector.js in Resources */ = {isa = PBXBuildFile; fileRef = B100000C290000000000000C /* VideoDetector.js */; };
@@ -32,6 +35,10 @@
 		B10000072900000000000007 /* MainBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MainBrowserView.swift; path = Views/MainBrowserView.swift; sourceTree = SOURCE_ROOT; };
 		B10000082900000000000008 /* VideoDownloadModalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VideoDownloadModalView.swift; path = Views/VideoDownloadModalView.swift; sourceTree = SOURCE_ROOT; };
 		B10000092900000000000009 /* DownloadManagerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DownloadManagerView.swift; path = Views/DownloadManagerView.swift; sourceTree = SOURCE_ROOT; };
+		B100000E290000000000000E /* CustomVideoPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CustomVideoPlayerView.swift; path = Views/CustomVideoPlayerView.swift; sourceTree = SOURCE_ROOT; };
+		B100000F290000000000000F /* WebArchiveFolderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WebArchiveFolderView.swift; path = Views/WebArchiveFolderView.swift; sourceTree = SOURCE_ROOT; };
+		B10000102900000000000010 /* BrowsingHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BrowsingHistoryView.swift; path = Views/BrowsingHistoryView.swift; sourceTree = SOURCE_ROOT; };
+
 		B100000A290000000000000A /* AdBlocker.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = AdBlocker.js; path = UserScripts/AdBlocker.js; sourceTree = SOURCE_ROOT; };
 		B100000B290000000000000B /* TimerSkip.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = TimerSkip.js; path = UserScripts/TimerSkip.js; sourceTree = SOURCE_ROOT; };
 		B100000C290000000000000C /* VideoDetector.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = VideoDetector.js; path = UserScripts/VideoDetector.js; sourceTree = SOURCE_ROOT; };
@@ -60,6 +67,10 @@
 				B10000072900000000000007 /* MainBrowserView.swift */,
 				B10000082900000000000008 /* VideoDownloadModalView.swift */,
 				B10000092900000000000009 /* DownloadManagerView.swift */,
+				B100000E290000000000000E /* CustomVideoPlayerView.swift */,
+				B100000F290000000000000F /* WebArchiveFolderView.swift */,
+				B10000102900000000000010 /* BrowsingHistoryView.swift */,
+
 				B100000A290000000000000A /* AdBlocker.js */,
 				B100000B290000000000000B /* TimerSkip.js */,
 				B100000C290000000000000C /* VideoDetector.js */,
@@ -146,6 +157,10 @@
 				A10000072900000000000007 /* MainBrowserView.swift in Sources */,
 				A10000082900000000000008 /* VideoDownloadModalView.swift in Sources */,
 				A10000092900000000000009 /* DownloadManagerView.swift in Sources */,
+				A100000E290000000000000E /* CustomVideoPlayerView.swift in Sources */,
+				A100000F290000000000000F /* WebArchiveFolderView.swift in Sources */,
+				A10000102900000000000010 /* BrowsingHistoryView.swift in Sources */,
+
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

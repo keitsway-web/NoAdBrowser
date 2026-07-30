@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 // MARK: - Video Quality & Stream Models
 public struct VideoResolution: Identifiable, Hashable {
@@ -67,6 +68,47 @@ public struct DownloadItem: Identifiable {
         self.bytesDownloaded = bytesDownloaded
         self.totalBytes = totalBytes
     }
+}
+
+// MARK: - Web Archive / Fishprint Snapshot Model
+public struct WebArchiveItem: Identifiable, Codable {
+    public let id: UUID
+    public let title: String
+    public let urlString: String
+    public let savedDate: Date
+    public let imageFileName: String
+
+    public init(id: UUID = UUID(), title: String, urlString: String, savedDate: Date = Date(), imageFileName: String) {
+        self.id = id
+        self.title = title
+        self.urlString = urlString
+        self.savedDate = savedDate
+        self.imageFileName = imageFileName
+    }
+}
+
+// MARK: - Browsing History Model
+public struct BrowsingHistoryItem: Identifiable, Codable {
+    public let id: UUID
+    public let title: String
+    public let urlString: String
+    public let visitedDate: Date
+
+    public init(id: UUID = UUID(), title: String, urlString: String, visitedDate: Date = Date()) {
+        self.id = id
+        self.title = title
+        self.urlString = urlString
+        self.visitedDate = visitedDate
+    }
+}
+
+// MARK: - Cache & Clear Settings
+public enum CacheClearMode: String, CaseIterable, Identifiable, Codable {
+    case manual = "手動消去"
+    case onExit = "アプリ終了時に自動消去"
+    case daily = "1日毎に自動消去"
+
+    public var id: String { self.rawValue }
 }
 
 // MARK: - Web Browser Tab Model
